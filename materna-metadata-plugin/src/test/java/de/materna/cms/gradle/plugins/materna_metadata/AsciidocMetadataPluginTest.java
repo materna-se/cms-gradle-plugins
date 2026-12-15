@@ -17,12 +17,13 @@
 package de.materna.cms.gradle.plugins.materna_metadata;
 
 import org.asciidoctor.gradle.jvm.AsciidoctorJExtension;
+import org.asciidoctor.gradle.model5.core.AsciidoctorModelExtension;
+import org.asciidoctor.gradle.model5.core.attributes.Attributes;
 import org.gradle.api.Project;
 import org.gradle.testfixtures.ProjectBuilder;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assertions.*;
 
 class AsciidocMetadataPluginTest {
 
@@ -32,7 +33,7 @@ class AsciidocMetadataPluginTest {
         Project project = ProjectBuilder.builder().build();
 
         project.getPlugins().apply("org.asciidoctor.jvm.convert");
-        project.getPlugins().apply(AsciidocMetadataPlugin.class);
+        project.getPlugins().apply(MaternaMetadataPlugin.class);
 
         AsciidoctorJExtension asciidoctorJExtension = project.getExtensions().findByType(AsciidoctorJExtension.class);
 
@@ -40,6 +41,40 @@ class AsciidocMetadataPluginTest {
 
         assertThat(asciidoctorJExtension.getAttributes()).containsKeys("author", "orgname", "copyright");
 
+    }
+
+    @Test
+    void testAsciidocPdfPlugin() {
+
+        Project project = ProjectBuilder.builder().build();
+
+        project.getPlugins().apply("org.asciidoctor.jvm.pdf");
+        project.getPlugins().apply(MaternaMetadataPlugin.class);
+
+        AsciidoctorModelExtension asciidoctorModelExtension = project.getExtensions().findByType(AsciidoctorModelExtension.class);
+
+        assertThat(asciidoctorModelExtension).isNotNull();
+
+        Attributes mainAttributes = asciidoctorModelExtension.getPublications().getByName("main").getSourceSet().getAttributes();
+
+        assertThat(mainAttributes.getAttributeResolver().get()).containsKeys("author", "orgname", "copyright");
+
+    }
+
+    @Test
+    void testAsciidoc5Plugin() {
+        Project project = ProjectBuilder.builder().build();
+
+        project.getPlugins().apply("org.asciidoctor.jvm");
+        project.getPlugins().apply(MaternaMetadataPlugin.class);
+
+        AsciidoctorModelExtension asciidoctorModelExtension = project.getExtensions().findByType(AsciidoctorModelExtension.class);
+
+        assertThat(asciidoctorModelExtension).isNotNull();
+
+        Attributes mainAttributes = asciidoctorModelExtension.getPublications().getByName("main").getSourceSet().getAttributes();
+
+        assertThat(mainAttributes.getAttributeResolver().get()).containsKeys("author", "orgname", "copyright");
     }
 
 }

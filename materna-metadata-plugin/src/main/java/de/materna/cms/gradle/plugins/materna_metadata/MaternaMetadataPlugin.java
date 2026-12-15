@@ -18,6 +18,7 @@ package de.materna.cms.gradle.plugins.materna_metadata;
 
 import org.gradle.api.Plugin;
 import org.gradle.api.Project;
+import org.gradle.api.plugins.AppliedPlugin;
 import org.gradle.api.publish.PublishingExtension;
 import org.gradle.api.publish.maven.MavenPublication;
 import org.gradle.api.publish.maven.plugins.MavenPublishPlugin;
@@ -61,10 +62,25 @@ public class MaternaMetadataPlugin implements Plugin<Project> {
 
         project.getPlugins().withId("org.springframework.boot", plugin -> project.getPlugins().apply(SpringBootMetadataPlugin.class));
 
-        project.getPlugins().withId("org.asciidoctor.jvm.convert", plugin -> project.getPlugins().apply(AsciidocMetadataPlugin.class));
-        project.getPlugins().withId("org.asciidoctor.jvm.pdf", plugin -> project.getPlugins().apply(AsciidocMetadataPlugin.class));
-        project.getPlugins().withId("org.asciidoctor.jvm.epub", plugin -> project.getPlugins().apply(AsciidocMetadataPlugin.class));
-        project.getPlugins().withId("org.asciidoctor.jvm.revealjs", plugin -> project.getPlugins().apply(AsciidocMetadataPlugin.class));
+        project.getPlugins().withId("org.asciidoctor.jvm.convert", plugin -> applyAsciidocPlugin(project, plugin));
+        project.getPlugins().withId("org.asciidoctor.jvm.convert.classic", plugin -> applyAsciidocPlugin(project, plugin));
+        project.getPlugins().withId("org.asciidoctor.jvm.pdf", plugin -> applyAsciidocPlugin(project, plugin));
+        project.getPlugins().withId("org.asciidoctor.jvm.pdf.classic", plugin -> applyAsciidocPlugin(project, plugin));
+        project.getPlugins().withId("org.asciidoctor.jvm.epub", plugin -> applyAsciidocPlugin(project, plugin));
+        project.getPlugins().withId("org.asciidoctor.jvm.epub.classic", plugin -> applyAsciidocPlugin(project, plugin));
+        project.getPlugins().withId("org.asciidoctor.jvm.revealjs.classic", plugin -> applyAsciidocPlugin(project, plugin));
+
+        project.getPlugins().withId("org.asciidoctor.jvm", plugin -> applyAsciidocPlugin(project, plugin));
+
+    }
+
+    void applyAsciidocPlugin(Project project, Plugin<?> plugin) {
+
+        if (plugin.getClass().getPackageName().contains("model5")) {
+            project.getPlugins().apply(Asciidoc5MetadataPlugin.class);
+        } else {
+            project.getPlugins().apply(AsciidocMetadataPlugin.class);
+        }
 
     }
 
