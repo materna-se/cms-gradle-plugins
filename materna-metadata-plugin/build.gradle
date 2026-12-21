@@ -23,7 +23,7 @@ dependencies {
     compileOnly "org.asciidoctor.jvm.convert:org.asciidoctor.jvm.convert.gradle.plugin:4.0.5"
     compileOnly "org.asciidoctor:asciidoctor5-core-plugin:5.2.0"
 
-    testImplementation "org.springframework.boot:spring-boot-gradle-plugin:4.2.0"
+    testImplementation "org.springframework.boot:spring-boot-gradle-plugin:4.2.1"
     testImplementation "org.asciidoctor.jvm.convert:org.asciidoctor.jvm.convert.gradle.plugin:4.0.5"
     testImplementation "org.asciidoctor.jvm:org.asciidoctor.jvm.gradle.plugin:5.2.0"
 }
